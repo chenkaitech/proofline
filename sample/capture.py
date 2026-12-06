@@ -50,7 +50,7 @@ def main():
                 "run": run, "build": build, "artifact_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
                 "junit": report.name, "report_sha256": hashlib.sha256(report.read_bytes()).hexdigest(),
             }
-            report.with_suffix(".json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+            report.with_suffix(".json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
