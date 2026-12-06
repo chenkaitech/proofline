@@ -1,0 +1,7 @@
+{
+  "run": 103,
+  "build": "rc2",
+  "artifact_sha256": "b406be0954189d4719f6a61617ce57d70a779b4b0dbc8190fa38b094579c5955",
+  "junit": "103.xml",
+  "report_sha256": "5fe88be0ebdd2a3f53108db1a644321c370ed7d66e50aa2951a15464b55efb0d"
+}

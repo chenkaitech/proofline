@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proofline · Release review</title>
+<style>
+:root{font:16px/1.45 Inter,"Segoe UI",sans-serif;color:#172d2a;background:#f6f5ed;--line:#c8cfc4;--teal:#184d45;--mono:"Cascadia Code",Consolas,monospace}*{box-sizing:border-box}
+body{margin:0}main,header>div{max-width:1200px;margin:auto;padding:0 3.5%}header{background:#183c36;color:#fff}header>div{height:62px;display:flex;align-items:center;justify-content:space-between}header strong{font:600 24px Georgia,serif;letter-spacing:-.7px}.mark{font:700 20px var(--mono);color:#e5b45d;margin-right:10px}header small{color:#d8e5db}.hero{display:flex;justify-content:space-between;align-items:center;padding:28px 0 21px;border-bottom:1px solid var(--line)}h1,h2,h3,p{margin:0}h1{font:normal clamp(36px,4.4vw,65px)/1.08 Georgia,serif;letter-spacing:-2px;margin:4px 0 8px}h2{font:normal 29px Georgia,serif}.kicker,.type{font:600 11px var(--mono);letter-spacing:1.2px;text-transform:uppercase}.kicker{color:#45645b}.pill{display:inline-block;font:600 11px var(--mono);letter-spacing:.65px;border-radius:4px;padding:5px 8px}.STALE,.HOLD{background:#ffdfa2;color:#754100}.FAILED{background:#f2d9cf;color:#843c29}.VERIFIED,.READY{background:#d3e8ce;color:#285536}.SKIPPED,.MISSING{background:#eae2d4;color:#564a3d}.sub{color:#435b52}.counter{text-align:right}.counter strong{display:block;font:normal 50px/1 Georgia,serif}.counter small{font:12px var(--mono);color:#4d655e}
+.layout{display:grid;grid-template-columns:minmax(270px, .8fr) minmax(410px,1.35fr);gap:26px;margin:24px 0}.list{display:grid;margin-top:14px;gap:8px}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid #007b73;outline-offset:2px}.check{display:block;width:100%;text-align:left;padding:13px 16px;border:1px solid var(--line);background:transparent;border-radius:5px}.check[aria-pressed=true]{background:#e9eee3;border:1px solid var(--teal);box-shadow:inset 3px 0 var(--teal)}.check>span:first-child{display:flex;align-items:center;gap:10px}.check strong{display:block;margin-top:5px;font-size:16px}.id{font:12px var(--mono);color:#486057}.detail{background:#fffefa;border:1px solid var(--line);border-radius:6px;padding:20px 22px;align-self:start}.detail h2{margin:5px 0 8px}.tabs{border-bottom:1px solid var(--line);display:flex;gap:18px;margin:12px 0}.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:7px 0;font-size:14px}.tabs [aria-pressed=true]{color:var(--teal);border-color:var(--teal);font-weight:700}.chain{margin:0;padding:0;list-style:none}.chain li{position:relative;padding:6px 0 5px 23px;font:14px var(--mono);overflow-wrap:anywhere}.chain li:before{content:"";position:absolute;width:8px;height:8px;background:#fffefa;border:2px solid #537568;border-radius:50%;left:1px;top:10px}.chain li:not(:last-child):after{content:"";position:absolute;left:6px;top:22px;bottom:-10px;border-left:1px solid #8eab9b}.chain small{font:11px var(--mono);color:#67756e;display:block;text-transform:uppercase}.chain strong{font-weight:500}.action{background:var(--teal);color:white;padding:10px 13px;border:0;border-radius:4px;font-weight:600}.action:disabled{background:#d4e1d0;color:#32513b;cursor:default}.import{margin:18px 0 0;border-top:1px solid var(--line);padding:14px 0 0}.import p{font-size:13px;color:#485e52;margin:0 0 8px}.note{font-size:14px;color:#43594f;margin-top:12px}.routes{list-style:none;padding:0;margin:8px 0}.routes li{border-bottom:1px solid #e1e5dc;padding:7px 0;font-size:14px}.routes b{font:600 10px var(--mono);margin-right:8px}.query{font:12px/1.6 var(--mono);overflow:auto;white-space:pre-wrap;margin:0}.foot{padding:0 0 20px;font:12px var(--mono);color:#53665e}#error{color:#912e20} @media(max-width:780px){.layout{grid-template-columns:1fr}.counter{display:none}.hero{padding:18px 0}.detail{padding:15px}header small{font-size:11px}}
+</style></head><body>
+<header><div><strong><span class="mark" aria-hidden="true">⌁</span>Proofline</strong><small>Release engineering &nbsp;/&nbsp; Evidence review</small></div></header>
+<main><section class="hero"><div><span class="kicker">December launch &nbsp; / &nbsp; Checkout</span><h1>Can RC2 ship?</h1><p class="sub"><span id="gate" class="pill"></span> &nbsp; <span id="summary" role="status"></span></p></div><div class="counter"><strong id="score">…</strong><small>CHECKS VERIFIED</small></div></section>
+<p role="alert" id="error"></p>
+<div class="layout"><section><h2>Acceptance checks</h2><div class="list" id="checks"></div><div class="import"><p>Incoming evidence · Run 103 · RC2 refund test</p><button class="action" id="import">Import JUnit report →</button></div></section>
+<section class="detail"><span class="kicker" id="checkid"></span><h2 id="title"></h2><p class="sub" id="why"></p><div class="tabs" id="tabs"></div><div id="content"></div></section></div>
+<p class="foot" id="foot"></p></main>
+<script>
+let state, selected='C1', tab='Evidence';
+const el=id=>document.getElementById(id);
+function node(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
+function render(){
+ const rows=state.checks, row=rows.find(r=>r.id===selected), open=rows.filter(r=>r.status!=='VERIFIED').length;
+ const gate=open?'HOLD':'READY';el('gate').textContent=gate;el('gate').className='pill '+gate;
+ el('score').textContent=(rows.length-open)+' / '+rows.length;
+ el('summary').textContent=open===1?'One acceptance check still needs passing evidence.':open+' acceptance checks need passing evidence.';
+ el('checks').replaceChildren();for(const r of rows){const b=node('button',undefined,'check');b.setAttribute('aria-pressed',r.id===selected);
+ const label=node('span');label.append(node('span',r.id,'id'),node('span',r.status,'pill '+r.status));b.append(label,node('strong',r.title));
+ b.onclick=()=>{selected=r.id;render()};el('checks').append(b)}
+ el('checkid').textContent=row.id+' / '+row.status;el('title').textContent=row.title;
+ const notes={STALE:'The recorded result belongs to '+(row.build||'').toUpperCase()+'. RC2 still needs a run.',
+ FAILED:'The current build failed this check.',VERIFIED:'A passing run identifies the exact candidate artifact.',MISSING:'This test has no recorded runs.',SKIPPED:'The latest run skipped this test.'};
+ el('why').textContent=notes[row.status];el('tabs').replaceChildren();
+ for(const mode of ['Evidence','JUnit','Scope impact','Cypher']){const b=node('button',mode);b.setAttribute('aria-pressed',mode===tab);b.onclick=()=>{tab=mode;render()};el('tabs').append(b)}
+ const view=el('content');view.replaceChildren();
+ if(tab==='JUnit'){view.append(node('pre',row.source||'No bundled JUnit report for this run.','query'))}
+ if(tab==='Evidence'){const list=node('ol',undefined,'chain');for(const [type,value] of [['Acceptance item',row.id+' · '+row.title],['Test',row.test],['JUnit observation',row.run?'Run '+row.run+' · '+row.outcome:'No observation'],['Tested artifact',row.sha?(row.build.toUpperCase()+' · SHA256 '+row.sha.slice(0,14)):'No artifact']]){const li=node('li');li.append(node('small',type),node('strong',value));list.append(li)}view.append(list)}
+ if(tab==='Scope impact'){const list=node('ul',undefined,'routes');for(const p of row.paths){const scope=p[0];const blocked=rows.some(r=>r.status!=='VERIFIED'&&r.paths.some(path=>path[0]===scope));const li=node('li');li.append(node('b',blocked?'HOLD':'READY','pill '+(blocked?'HOLD':'READY')),document.createTextNode(p.slice(0,-1).join(' › ')));list.append(li)}view.append(node('p','Every enclosing scope and its route to '+row.id+'.','note'),list)}
+ if(tab==='Cypher'){view.append(node('p','Scope impact · $test = '+row.test,'note'),node('pre',state.impact_query,'query'));const d=node('details'),s=node('summary','Acceptance review query');d.append(s,node('pre',state.query,'query'));view.append(d)}
+ const imported=rows.some(r=>r.run===103);el('import').disabled=imported;el('import').textContent=imported?'✓ Run 103 imported':'Import JUnit report →';
+ el('foot').textContent='Embedded Relate   /   checkout.rl session copy   /   RC2 SHA256 '+state.sha.slice(0,14);
+}
+async function request(url,options){const r=await fetch(url,options);if(!r.ok)throw Error('Request failed ('+r.status+')');state=await r.json();render()}
+el('import').onclick=async()=>{el('import').disabled=true;try{await request('/import',{method:'POST',headers:{'X-Proofline-Session':'__TOKEN__'}})}catch(e){el('error').textContent=e.message;el('import').disabled=false}};
+request('/state').catch(e=>el('error').textContent=e.message);
+</script></body></html>

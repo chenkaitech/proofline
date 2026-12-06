@@ -1,0 +1,144 @@
+{
+  "before": [
+    {
+      "id": "C1",
+      "title": "Round partial refunds to the cent",
+      "test": "sample.test_checkout.test_partial_refund",
+      "run": 101,
+      "build": "rc1",
+      "sha": "7c6a133a0a6ee2079bd55bada03528e3c32eec21d5b21f93cc17c69f780f123a",
+      "outcome": "pass",
+      "status": "STALE"
+    },
+    {
+      "id": "C2",
+      "title": "Post a redelivered event only once",
+      "test": "sample.test_checkout.test_redelivery",
+      "run": 102,
+      "build": "rc2",
+      "sha": "b406be0954189d4719f6a61617ce57d70a779b4b0dbc8190fa38b094579c5955",
+      "outcome": "fail",
+      "status": "FAILED"
+    },
+    {
+      "id": "C3",
+      "title": "Preserve the receipt total",
+      "test": "sample.test_checkout.test_receipt",
+      "run": 102,
+      "build": "rc2",
+      "sha": "b406be0954189d4719f6a61617ce57d70a779b4b0dbc8190fa38b094579c5955",
+      "outcome": "pass",
+      "status": "VERIFIED"
+    }
+  ],
+  "after": [
+    {
+      "id": "C1",
+      "title": "Round partial refunds to the cent",
+      "test": "sample.test_checkout.test_partial_refund",
+      "run": 103,
+      "build": "rc2",
+      "sha": "b406be0954189d4719f6a61617ce57d70a779b4b0dbc8190fa38b094579c5955",
+      "outcome": "pass",
+      "status": "VERIFIED"
+    },
+    {
+      "id": "C2",
+      "title": "Post a redelivered event only once",
+      "test": "sample.test_checkout.test_redelivery",
+      "run": 102,
+      "build": "rc2",
+      "sha": "b406be0954189d4719f6a61617ce57d70a779b4b0dbc8190fa38b094579c5955",
+      "outcome": "fail",
+      "status": "FAILED"
+    },
+    {
+      "id": "C3",
+      "title": "Preserve the receipt total",
+      "test": "sample.test_checkout.test_receipt",
+      "run": 102,
+      "build": "rc2",
+      "sha": "b406be0954189d4719f6a61617ce57d70a779b4b0dbc8190fa38b094579c5955",
+      "outcome": "pass",
+      "status": "VERIFIED"
+    }
+  ],
+  "impact": [
+    [
+      "Customer payments",
+      "Refunds",
+      "C1",
+      "sample.test_checkout.test_partial_refund"
+    ],
+    [
+      "December launch",
+      "Customer payments",
+      "Refunds",
+      "C1",
+      "sample.test_checkout.test_partial_refund"
+    ],
+    [
+      "December launch",
+      "Support desk",
+      "Refunds",
+      "C1",
+      "sample.test_checkout.test_partial_refund"
+    ],
+    [
+      "Refunds",
+      "C1",
+      "sample.test_checkout.test_partial_refund"
+    ],
+    [
+      "Support desk",
+      "Refunds",
+      "C1",
+      "sample.test_checkout.test_partial_refund"
+    ]
+  ],
+  "added_parent": [
+    [
+      "Customer payments",
+      "Refunds",
+      "C1",
+      "sample.test_checkout.test_partial_refund"
+    ],
+    [
+      "December launch",
+      "Customer payments",
+      "Refunds",
+      "C1",
+      "sample.test_checkout.test_partial_refund"
+    ],
+    [
+      "December launch",
+      "Support desk",
+      "Refunds",
+      "C1",
+      "sample.test_checkout.test_partial_refund"
+    ],
+    [
+      "Pilot",
+      "Refunds",
+      "C1",
+      "sample.test_checkout.test_partial_refund"
+    ],
+    [
+      "Refunds",
+      "C1",
+      "sample.test_checkout.test_partial_refund"
+    ],
+    [
+      "Support desk",
+      "Refunds",
+      "C1",
+      "sample.test_checkout.test_partial_refund"
+    ]
+  ],
+  "engines_equal": true,
+  "separate_process_reopen": true,
+  "identical_retry": true,
+  "later_skip_and_stale_pass": "SKIPPED",
+  "bad_digest_rejected": true,
+  "no_history": "MISSING"
+}

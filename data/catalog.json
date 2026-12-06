@@ -1,0 +1,74 @@
+{
+  "candidate": "rc2",
+  "builds": [
+    "rc1",
+    "rc2"
+  ],
+  "scopes": [
+    "December launch",
+    "Customer payments",
+    "Support desk",
+    "Refunds",
+    "Ledger",
+    "Receipts"
+  ],
+  "includes": [
+    [
+      "December launch",
+      "Customer payments"
+    ],
+    [
+      "December launch",
+      "Support desk"
+    ],
+    [
+      "Customer payments",
+      "Refunds"
+    ],
+    [
+      "Customer payments",
+      "Ledger"
+    ],
+    [
+      "Support desk",
+      "Refunds"
+    ],
+    [
+      "Support desk",
+      "Receipts"
+    ],
+    [
+      "Refunds",
+      "C1"
+    ],
+    [
+      "Ledger",
+      "C2"
+    ],
+    [
+      "Receipts",
+      "C3"
+    ]
+  ],
+  "checks": [
+    [
+      "C1",
+      "Round partial refunds to the cent",
+      "sample.test_checkout.test_partial_refund"
+    ],
+    [
+      "C2",
+      "Post a redelivered event only once",
+      "sample.test_checkout.test_redelivery"
+    ],
+    [
+      "C3",
+      "Preserve the receipt total",
+      "sample.test_checkout.test_receipt"
+    ]
+  ],
+  "seed": [
+    101,
+    102
+  ]
+}

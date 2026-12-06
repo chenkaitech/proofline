@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.scratch/
+*.rl.lock
+*.rl.wal
+work/
