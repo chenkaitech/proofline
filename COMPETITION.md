@@ -9,6 +9,7 @@ Target first place. The distance to first is unknown. The official competition h
 | Candidate version | Local release candidate 1, identified by the Git tag `candidate-1` |
 | Entry | English title, pitch, story, instructions and disclosures in [DEVPOST.md](DEVPOST.md) and [README.md](README.md) |
 | Graph | [Single-file Relate store](store/checkout.rl), 36,864 bytes, 16 nodes and 17 relationships before run 103 |
+| Recording | [Original review-desk screen recording](demo/proofline.mp4), 99.679 seconds, H.264 video with English narration and open captions |
 | Reproduce | `python -m pip install -r requirements.txt`, `python proofline.py review`, `python proofline.py desk`, `python experiments/compare.py` |
 | Baseline | SQLite 3.42.0 on Python 3.12.0, window ranking and a recursive CTE. [Queries](queries/) and [measured output](experiments/actual.json) |
 | Budget | Local machine, free software, no added paid services |
@@ -51,6 +52,7 @@ The [pre-run protocol](experiments/protocol.md) records the expected answers. Bo
 | --- | --- | --- |
 | H1 · Release decision | Both engines matched all three expected decisions before and after import and returned identical evidence records, including SHA. Each persistent CLI takes one command to import and refresh. | Keep exact-build provenance. Drop claims of superior correctness or fewer user actions. |
 | H2 · Reverse trace | Both engines returned five routes, including two from December launch. Adding Pilot as another parent produced exactly one more path in both engines with the same queries. Relate exposes the path natively. SQL maintains a JSON sequence during recursive traversal. | Go on inspectable scope impact. The direct path query is a demonstrated implementation benefit. Reviewer time savings remain unmeasured. |
+| H3 · One membership edge | After run 103, adding the existing C2 to Support desk changed its gate from READY to HOLD. Both engines agreed. The Relate edge count rose by exactly one after two identical requests. All evidence rows were unchanged. | Ship the editable scope check as the judge's unscripted follow-up. |
 | Challenge · Wrong evidence | A later skipped RC2 run superseded a pass. A still later RC1 pass left RC2 skipped. A changed artifact hash was rejected. Removing all evidence yielded MISSING. | Preserve these failure cases in the paired experiment. |
 | Challenge · Persistence | A new Python process opened the updated store and produced the same evidence. Retrying run 103 produced identical results. | Ship the initial graph and a rebuild command. |
 | Commercial relevance | Existing GitLab workflows document the task. The specific workflow has been rehearsed with original test artifacts. No independent release lead has been interviewed or timed. | Prioritize a cold review before expanding scope. Do not claim measured team productivity or ranking. |
@@ -63,6 +65,8 @@ python experiments/compare.py --sqlite work/baseline.sqlite --import-report repo
 ```
 
 ## Publication and receipt
+
+Clean-clone rehearsal on Windows x64 with an empty Python 3.12.0 environment exposed line-ending normalization in the first JUnit capture. Canonical LF serialization fixed the digest mismatch. A new clone then reopened the bundled store, rebuilt it from the reports, ingested run 103, queried in a new process and matched the measured output. The clean installation used the official PyPI wheel already downloaded and hash-checked locally. The browser walkthrough exercised selection, source report, path query, import and final failure. The recording was checked for codec, duration, visible gate transition and final assertion. Independent user timing and public network access checks remain open.
 
 After authorization, create the public GitHub project, add and verify topic `relate`, check anonymous clone and video playback, fill in the verified public URLs on Devpost, submit under the entrant's verified account, and reopen the entry to verify status and title. Record the public project URL, repository commit, demo URL and timestamp. Keep a private dashboard confirmation or submission ID with the entrant if Devpost provides one. The public repository should contain no account session data.
 

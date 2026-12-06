@@ -86,6 +86,28 @@ def main():
         sql.execute("INSERT INTO includes VALUES ('Pilot','Refunds')")
         expanded = compare_routes()
         assert len(expanded) == 6 and [p for p in expanded if p not in paths] == [["Pilot","Refunds","C1",test]]
+        scope = "Support desk"
+        def compare_scope(graph):
+            reachable = {r[0] for r in sql.execute("""
+                WITH RECURSIVE reach(id) AS (
+                  SELECT ? UNION SELECT i.child FROM includes i JOIN reach ON i.parent=reach.id
+                ) SELECT checks.id FROM checks JOIN reach ON checks.id=reach.id
+            """, (scope,))}
+            checks = {r["id"]:r["status"] for r in sql.execute(app.query("review.sql"), {"build":"rc2"}) if r["id"] in reachable}
+            gate = "READY" if all(v == "VERIFIED" for v in checks.values()) else "HOLD"
+            assert graph == {"scope":scope, "gate":gate, "checks":checks}
+            return gate
+        scope_before = cli(store, "scope", scope)
+        assert compare_scope(scope_before) == "READY"
+        def edge_count():
+            with app.relate.connect(str(store), read_only=True) as db:
+                return db.execute("MATCH ()-[r]->() RETURN count(r) AS n").single()["n"]
+        initial_edges = edge_count()
+        sql.execute("INSERT INTO includes VALUES (?,?)", (scope, "C2"))
+        scope_after = cli(store, "include-check", scope, "C2")
+        assert compare_scope(scope_after) == "HOLD"
+        assert cli(store, "include-check", scope, "C2") == scope_after
+        assert edge_count() == initial_edges + 1 and cli(store,"review") == after
         # Challenge the ranking policy with a later skip, then a still later pass on an old build.
         for n, build, skip in [(104,"rc2",True),(105,"rc1",False)]:
             xml = Path(tmp) / f"{n}.xml"
@@ -106,6 +128,7 @@ def main():
         sql.execute("DELETE FROM evidence WHERE test=?", (test,))
         compare(cli(store,"review"), ["MISSING","FAILED","VERIFIED"])
         print(json.dumps({"before":before, "after":after, "impact":paths,"added_parent":expanded,
+                          "single_scope_edge":{"before":scope_before,"after":scope_after,"net_edges":1,"evidence_unchanged":True},
                           "engines_equal":True, "separate_process_reopen":True,
                           "identical_retry":True,"later_skip_and_stale_pass":"SKIPPED",
                           "bad_digest_rejected":True,"no_history":"MISSING"}, indent=2))

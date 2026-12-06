@@ -135,6 +135,27 @@
       "sample.test_checkout.test_partial_refund"
     ]
   ],
+  "single_scope_edge": {
+    "before": {
+      "scope": "Support desk",
+      "gate": "READY",
+      "checks": {
+        "C1": "VERIFIED",
+        "C3": "VERIFIED"
+      }
+    },
+    "after": {
+      "scope": "Support desk",
+      "gate": "HOLD",
+      "checks": {
+        "C1": "VERIFIED",
+        "C2": "FAILED",
+        "C3": "VERIFIED"
+      }
+    },
+    "net_edges": 1,
+    "evidence_unchanged": true
+  },
   "engines_equal": true,
   "separate_process_reopen": true,
   "identical_retry": true,

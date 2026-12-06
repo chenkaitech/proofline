@@ -98,6 +98,30 @@ def impact(db, test):
     return sorted(row["path"] for row in db.execute(query("impact.cypher"), {"test": test}))
 
 
+def scope_review(db, scope):
+    ids = {row["id"] for row in db.execute(
+        "MATCH (:Scope {id:$scope})-[:INCLUDES*1..]->(c:Check) RETURN DISTINCT c.id AS id",
+        {"scope": scope})}
+    if not ids:
+        raise ValueError(f"Scope has no reachable checks: {scope}")
+    checks = {r["id"]: r["status"] for r in review(db, CAT["candidate"]) if r["id"] in ids}
+    return {"scope": scope, "gate": "READY" if all(s == "VERIFIED" for s in checks.values()) else "HOLD", "checks": checks}
+
+
+def include_check(db, scope, check):
+    row = db.execute("MATCH (s:Scope {id:$scope}), (c:Check {id:$check}) MERGE (s)-[:INCLUDES]->(c) RETURN c.id AS id",
+                     {"scope": scope, "check": check}).fetchone()
+    if not row:
+        raise ValueError("Unknown scope or acceptance check")
+
+
+def require_working_copy(path):
+    if not path.is_file():
+        raise ValueError("Choose an existing working store")
+    if SAMPLE.exists() and path.samefile(SAMPLE):
+        raise ValueError("Use a working copy of the bundled graph (see README)")
+
+
 def write_store(path, report=None):
     if path.suffix != ".rl":
         raise ValueError("Choose a .rl single-file store")
@@ -114,10 +138,7 @@ def write_store(path, report=None):
             # Publish a complete snapshot only if the destination is still free.
             os.link(staged, path)
         return
-    if not path.is_file():
-        raise ValueError("Import requires an existing store")
-    if path.resolve() == SAMPLE.resolve():
-        raise ValueError("Use a working copy of the bundled graph (see README)")
+    require_working_copy(path)
     with relate.connect(str(path)) as db:
         db.autocommit = False
         load_report(db, report)
@@ -136,6 +157,11 @@ def main():
     ingest.add_argument("manifest", type=Path)
     paths = sub.add_parser("impact", help="Follow a test back to every enclosing scope")
     paths.add_argument("test")
+    scopes = sub.add_parser("scope", help="Check one release scope")
+    scopes.add_argument("scope")
+    include = sub.add_parser("include-check", help="Attach one required check to a scope and show the new decision")
+    include.add_argument("scope")
+    include.add_argument("check")
     sub.add_parser("desk", help="Open an interactive local review in your browser")
     args = parser.parse_args()
     if args.action == "desk":
@@ -146,7 +172,17 @@ def main():
         write_store(args.store)
     elif args.action == "import-report":
         write_store(args.store, args.manifest)
+    elif args.action == "include-check":
+        require_working_copy(args.store)
+        with relate.connect(str(args.store)) as db:
+            db.autocommit = False
+            include_check(db, args.scope, args.check)
+            db.commit()
     with relate.connect(str(args.store), read_only=True) as db:
+        if args.action in ("scope", "include-check"):
+            result = scope_review(db, args.scope)
+            print(json.dumps(result, indent=2) if args.json else f"{result['scope']}  |  {result['gate']}  |  {result['checks']}")
+            return
         if args.action == "impact":
             paths = impact(db, args.test)
             print(json.dumps(paths, indent=2) if args.json else "\n".join(" > ".join(p) for p in paths))

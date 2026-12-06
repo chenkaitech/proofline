@@ -20,6 +20,8 @@ A properly joined SQLite query also catches the stale pass. Both approaches can 
 
 Install the pinned Python dependency, run `python proofline.py review` and open `python proofline.py desk`. Select the refund check, inspect its report, then import run 103. The README also shows how to mutate a persistent working file, restart the program and query it.
 
+For a second decision, assign the failed ledger check to Support desk. That one membership edge puts the previously ready support scope on hold. Every test observation stays the same.
+
 ## Tools and assistance
 
 Python, Relate 1.5.0, SQLite, pytest, JUnit XML, Chromium, Playwright, FFmpeg and offline speech synthesis. Codex assisted with research, architecture, source code, sample creation, testing, documentation and demo production. All application code, fixtures and demonstration content were created during the contest. The project runs without an API key.

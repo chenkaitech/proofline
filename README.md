@@ -32,6 +32,14 @@ Each command runs in a new process. Rebuilding takes an unused path. Reimporting
 python proofline.py impact sample.test_checkout.test_receipt
 ```
 
+**Change exactly one relationship.** After importing run 103, suppose Support desk also takes responsibility for handling redelivered events. Attach the existing C2 check to that scope on the working copy. The scope moves from READY to HOLD while every test result stays the same.
+
+```sh
+python proofline.py --store work/review.rl scope "Support desk"
+python proofline.py --store work/review.rl include-check "Support desk" C2
+python proofline.py --store work/review.rl review
+```
+
 For JSON output put `--json` before the subcommand. To inspect the stored graph directly, open `store/checkout.rl` with the embedded Python client. This example returns matching Relate paths.
 
 ```python
