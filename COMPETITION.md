@@ -6,14 +6,14 @@ Target first place. The distance to first is unknown. The official competition h
 
 | Item | Current record |
 | --- | --- |
-| Candidate version | Local release candidate 1, identified by the Git tag `candidate-1` |
+| Candidate version | [Published candidate-1](https://github.com/chenkaitech/proofline/tree/candidate-1), commit `91da4a73094d346f030479fad9a05ac5968c2aa7` |
 | Entry | English title, pitch, story, instructions and disclosures in [DEVPOST.md](DEVPOST.md) and [README.md](README.md) |
 | Graph | [Single-file Relate store](store/checkout.rl), 36,864 bytes, 16 nodes and 17 relationships before run 103 |
 | Recording | [Original review-desk screen recording](demo/proofline.mp4), 99.679 seconds, H.264 video with English narration and open captions |
 | Reproduce | `python -m pip install -r requirements.txt`, `python proofline.py review`, `python proofline.py desk`, `python experiments/compare.py` |
 | Baseline | SQLite 3.42.0 on Python 3.12.0, window ranking and a recursive CTE. [Queries](queries/) and [measured output](experiments/actual.json) |
 | Budget | Local machine, free software, no added paid services |
-| Publication | On December 6 the entrant authorized public release of the repository and recording. The [public GitHub repository](https://github.com/chenkaitech/proofline) exists. The anonymous Git endpoint returned no refs at 21:24 Beijing time. Upload and verification are pending Git push authentication. Devpost submission requires separate authorization. |
+| Publication | The [public repository](https://github.com/chenkaitech/proofline) and [recording](https://chenkaitech.github.io/proofline/index.html) were published on December 6. GitHub's anonymous API lists both `relate` and `relate-neo4j-hackathon`. Devpost submission still requires separate authorization. |
 | Persistence | Keep the authorized repository public with topic `relate` through the end of judging and the actual winner announcement. Recommended additional topic `relate-neo4j-hackathon`. |
 
 ## Rules and schedule
@@ -66,8 +66,10 @@ python experiments/compare.py --sqlite work/baseline.sqlite --import-report repo
 
 ## Publication and receipt
 
-Clean-clone rehearsal on Windows x64 with an empty Python 3.12.0 environment exposed line-ending normalization in the first JUnit capture. Canonical LF serialization fixed the digest mismatch. A new clone then reopened the bundled store, rebuilt it from the reports, ingested run 103, queried in a new process and matched the measured output. The clean installation used the official PyPI wheel already downloaded and hash-checked locally. The browser walkthrough exercised selection, source report, path query, import and final failure. The recording was checked for codec, duration, visible gate transition and final assertion. Independent user timing and public network access checks remain open.
+Clean-clone rehearsal on Windows x64 with an empty Python 3.12.0 environment exposed line-ending normalization in the first JUnit capture. Canonical LF serialization fixed the digest mismatch. A new clone then reopened the bundled store, rebuilt it from the reports, ingested run 103, queried in a new process and matched the measured output. The clean installation used the official PyPI wheel already downloaded and hash-checked locally. The browser walkthrough exercised selection, source report, path query, import and final failure. The recording was checked for codec, duration, visible gate transition and final assertion. Independent user timing remains open.
 
-After Git push authentication, publish the tested `candidate-1` tag, add the `relate` topic, then verify the tagged commit by anonymous clone and check public video playback. Record the verified video URL here. After separate authorization for Devpost, enter the public URLs, submit under the entrant's verified account and reopen the entry to verify its status and title. Keep any private dashboard receipt with the entrant.
+An HTTPS clone with credential helpers and stored Git configuration disabled returned the exact candidate commit and tree. The bundled graph returned STALE, FAILED and VERIFIED on the three starting checks. The complete paired comparison matched the published reference output. The player is served from the dedicated `gh-pages` branch. The anonymously served MP4 matched all 3,526,771 bytes of the tagged recording by SHA-256. An isolated browser decoded it and advanced past three seconds of playback.
+
+The next external step is Devpost submission, subject to separate entrant authorization. Use the public repository and recording links above, then reopen the entry to check its status and title. Keep any private dashboard receipt with the entrant.
 
 Prior work reused: none. Open-source dependencies and substantial AI assistance are disclosed in the README and Devpost draft. The live demo uses no LLM or paid service.

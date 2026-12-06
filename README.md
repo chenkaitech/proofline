@@ -2,7 +2,7 @@
 
 **Can RC2 ship?** A refund test passed. Follow its evidence and you find that the runner tested RC1. Proofline gives a release lead the test, run and exact artifact behind each acceptance decision, plus the release scopes that depend on it.
 
-[Watch the local demo recording](demo/proofline.mp4) · [Read the experiment](experiments/protocol.md) · [Inspect the Cypher](queries/review.cypher)
+[Watch the 100-second demo](https://chenkaitech.github.io/proofline/index.html) · [Local recording](demo/proofline.mp4) · [Read the experiment](experiments/protocol.md) · [Inspect the Cypher](queries/review.cypher)
 
 ## Try the release review
 
