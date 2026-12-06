@@ -13,7 +13,7 @@ Target first place. The distance to first is unknown. The official competition h
 | Reproduce | `python -m pip install -r requirements.txt`, `python proofline.py review`, `python proofline.py desk`, `python experiments/compare.py` |
 | Baseline | SQLite 3.42.0 on Python 3.12.0, window ranking and a recursive CTE. [Queries](queries/) and [measured output](experiments/actual.json) |
 | Budget | Local machine, free software, no added paid services |
-| Publication | Local only. The entrant authorizes the public GitHub repository, the public demo upload and formal submission. No Devpost receipt yet. |
+| Publication | On December 6 the entrant authorized public release of the repository and recording. GitHub requested sign-in during repository creation. The browser is with the entrant for authentication. Devpost submission requires separate authorization. |
 | Persistence | Keep the authorized repository public with topic `relate` through the end of judging and the actual winner announcement. Recommended additional topic `relate-neo4j-hackathon`. |
 
 ## Rules and schedule
@@ -68,6 +68,6 @@ python experiments/compare.py --sqlite work/baseline.sqlite --import-report repo
 
 Clean-clone rehearsal on Windows x64 with an empty Python 3.12.0 environment exposed line-ending normalization in the first JUnit capture. Canonical LF serialization fixed the digest mismatch. A new clone then reopened the bundled store, rebuilt it from the reports, ingested run 103, queried in a new process and matched the measured output. The clean installation used the official PyPI wheel already downloaded and hash-checked locally. The browser walkthrough exercised selection, source report, path query, import and final failure. The recording was checked for codec, duration, visible gate transition and final assertion. Independent user timing and public network access checks remain open.
 
-After authorization, create the public GitHub project, add and verify topic `relate`, check anonymous clone and video playback, fill in the verified public URLs on Devpost, submit under the entrant's verified account, and reopen the entry to verify status and title. Record the public project URL, repository commit, demo URL and timestamp. Keep a private dashboard confirmation or submission ID with the entrant if Devpost provides one. The public repository should contain no account session data.
+After GitHub sign-in, publish the tested `candidate-1` tag, add the `relate` topic, then verify the tagged commit by anonymous clone and check public video playback. Record the verified repository and video URLs here. After separate authorization for Devpost, enter those URLs, submit under the entrant's verified account and reopen the entry to verify its status and title. Keep any private dashboard receipt with the entrant.
 
-Prior work reused: none. Open-source dependencies and substantial AI assistance are disclosed in the README and Devpost draft. The live demo uses no LLM or paid service. Public distribution, the entrant identity and final submission are pending authorization.
+Prior work reused: none. Open-source dependencies and substantial AI assistance are disclosed in the README and Devpost draft. The live demo uses no LLM or paid service.
