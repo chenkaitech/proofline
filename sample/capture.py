@@ -44,7 +44,7 @@ def main():
                     failure.text = message
             ET.indent(root)
             report = ROOT / "reports" / f"{run}.xml"
-            root.write(report, encoding="utf-8", xml_declaration=True)
+            report.write_bytes(ET.tostring(root.getroot(), encoding="utf-8", xml_declaration=True))
             source = ROOT / "sample" / f"{build}.py"
             manifest = {
                 "run": run, "build": build, "artifact_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),

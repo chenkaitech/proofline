@@ -3,5 +3,5 @@
   "build": "rc2",
   "artifact_sha256": "b406be0954189d4719f6a61617ce57d70a779b4b0dbc8190fa38b094579c5955",
   "junit": "102.xml",
-  "report_sha256": "80ca0b36be2b08555d65f05e411d509f6d7375fcd0e7c623f2344a54ecef0ae0"
+  "report_sha256": "37466239aa5836ae13663571ac8a4245b33656db52a7cf748415da35dd4dbe1c"
 }
